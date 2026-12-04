@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تحويل المتاجر إلى تطبيقات ويب فورية وإشعارات</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    header .sub {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+    .stats-bar {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      border-right: 4px solid #16a34a;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 700;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 18px auto 32px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    input[type="color"] {
+      padding: 4px;
+      height: 42px;
+      cursor: pointer;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    button.primary {
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    button.notify-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    button.copy-btn {
+      background: #1e293b;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    a.download-sw-btn {
+      background: #0f766e;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    button.del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      word-break: break-all;
+      margin-top: 8px;
+      direction: ltr;
+      text-align: left;
+      user-select: all;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stores-list, .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .store-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .store-item.active {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .history-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    .store-meta {
+      font-size: 12px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>صانع تطبيقات الويب الفورية وإشعارات العروض (PWA SaaS)</h1>
+      <div class="sub">إعداد التطبيق، تخصيص الشريط العائم، توليد كود التضمين، وإرسال الإشعارات الفورية</div>
+    </div>
+  </header>
+
+  <section class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">إجمالي المتاجر المسجلة</div>
+      <div class="stat-value" id="total-stores-stat">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">إجمالي المشتركين في الإشعارات</div>
+      <div class="stat-value" id="total-subscribers-stat">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">إجمالي الإشعارات المرسلة</div>
+      <div class="stat-value" id="total-notifications-stat">0</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="card">
+      <span class="badge">الخطوة 1: إعداد التطبيق والزر العائم</span>
+      <h2>بيانات التطبيق والشريط الثابت أعلى الشاشة</h2>
+      <form id="store-form">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="storeId">معرّف المتجر (أحرف وأرقام إنجليزية)</label>
+            <input type="text" id="storeId" value="demo-store" required />
+          </div>
+          <div class="form-group">
+            <label for="appName">اسم التطبيق على الموبايل</label>
+            <input type="text" id="appName" value="متجر الأناقة" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="storeUrl">رابط المتجر الإلكتروني</label>
+          <input type="url" id="storeUrl" placeholder="https://your-store.easy-orders.net" required />
+        </div>
+
+        <div class="form-group">
+          <label for="iconUrl">رابط أيقونة التطبيق (PNG مربعة)</label>
+          <input type="url" id="iconUrl" value="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="btnText">نص زر التثبيت</label>
+            <input type="text" id="btnText" value="تثبيت التطبيق 📲" />
+          </div>
+          <div class="form-group">
+            <label for="promoText">النص التحفيزي بجانب الزر</label>
+            <input type="text" id="promoText" value="تصفح أسرع وتصلك العروض والخصومات أولاً بأول" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="barBgColor">لون الشريط العلوي الثابت</label>
+            <input type="color" id="barBgColor" value="#0f172a" />
+          </div>
+          <div class="form-group">
+            <label for="btnBgColor">لون زر التثبيت</label>
+            <input type="color" id="btnBgColor" value="#16a34a" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="plan">الباقة</label>
+          <select id="plan">
+            <option value="pro" selected>الباقة الاحترافية (بدون شعار المنصة + إشعارات)</option>
+            <option value="free">الباقة المجانية (مع شارة مدعوم بواسطة المنصة)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="primary">حفظ وتوليد كود المتجر</button>
+      </form>
+
+      <div id="store-status" class="status-msg"></div>
+
+      <label style="margin-top: 14px;">كود التضمين (ضعه في إعدادات الهيد/الأكواد في متجرك):</label>
+      <div id="embed-code-box" class="code-box"></div>
+      <div class="btn-row">
+        <button type="button" id="copy-code-btn" class="copy-btn">نسخ الكود</button>
+        <a id="download-sw-link" href="/api/sw-download/demo-store" class="download-sw-btn">تحميل ملف pwa-sw.js</a>
+      </div>
+
+      <h3 style="margin: 20px 0 6px; font-size: 15px;">المتاجر المسجلة (اضغط لاختيار متجر)</h3>
+      <div id="stores-list" class="stores-list"></div>
+    </section>
+
+    <section class="card">
+      <span class="badge">الخطوة 2: إشعارات المنتجات والعروض (Web Push)</span>
+      <h2>إرسال إشعار فوري للعملاء</h2>
+      <p style="font-size: 13px; color: #475569; margin-top: 0;">
+        المتجر المحدد: <strong id="selected-store-label">demo-store</strong> | المشتركون: <strong id="subscribers-count">0</strong>
+      </p>
+
+      <form id="notify-form">
+        <div class="form-group">
+          <label for="notifyTitle">عنوان الإشعار</label>
+          <input type="text" id="notifyTitle" placeholder="مثال: 🔥 خصم 30% لمدة 24 ساعة!" required />
+        </div>
+
+        <div class="form-group">
+          <label for="notifyBody">نص الإشعار</label>
+          <textarea id="notifyBody" rows="3" placeholder="مثال: تسوق الآن قبل نفاد الكمية" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="notifyImage">رابط صورة المنتج أو العرض (اختياري)</label>
+          <input type="url" id="notifyImage" placeholder="https://example.com/offer.jpg" />
+        </div>
+
+        <div class="form-group">
+          <label for="notifyUrl">الرابط الذي يُفتح عند الضغط على الإشعار</label>
+          <input type="url" id="notifyUrl" placeholder="https://your-store.easy-orders.net" />
+        </div>
+
+        <button type="submit" class="notify-btn">إرسال الإشعار لجميع العملاء الآن</button>
+      </form>
+
+      <div id="notify-status" class="status-msg"></div>
+
+      <h3 style="margin: 20px 0 6px; font-size: 15px;">سجل آخر الإشعارات المرسلة</h3>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const storeForm = document.getElementById('store-form');
+    const notifyForm = document.getElementById('notify-form');
+    const storeStatus = document.getElementById('store-status');
+    const notifyStatus = document.getElementById('notify-status');
+    const embedCodeBox = document.getElementById('embed-code-box');
+    const copyCodeBtn = document.getElementById('copy-code-btn');
+    const downloadSwLink = document.getElementById('download-sw-link');
+    const subscribersCountEl = document.getElementById('subscribers-count');
+    const selectedStoreLabel = document.getElementById('selected-store-label');
+    const storesListEl = document.getElementById('stores-list');
+    const historyListEl = document.getElementById('history-list');
+    const totalStoresStat = document.getElementById('total-stores-stat');
+    const totalSubscribersStat = document.getElementById('total-subscribers-stat');
+    const totalNotificationsStat = document.getElementById('total-notifications-stat');
+
+    function getCurrentStoreId() {
+      return (document.getElementById('storeId').value || '').trim().toLowerCase() || 'demo-store';
+    }
+
+    function updateEmbedScript(id) {
+      const origin = window.location.origin;
+      embedCodeBox.textContent = '<script src="' + origin + '/pwa-widget.js" data-store-id="' + id + '" defer><\/script>';
+      selectedStoreLabel.textContent = id;
+      downloadSwLink.href = '/api/sw-download/' + encodeURIComponent(id);
+    }
+
+    function renderHistory(items) {
+      historyListEl.innerHTML = '';
+      if (!items || items.length === 0) {
+        historyListEl.innerHTML = '<div class="store-meta">لم يتم إرسال إشعارات لهذا المتجر بعد.</div>';
+        return;
+      }
+      items.forEach(function (n) {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        const timeStr = n.sentAt ? new Date(n.sentAt).toLocaleString('ar-EG') : '';
+        div.innerHTML =
+          '<div><strong>' + n.title + '</strong> — <span class="store-meta">أُرسل إلى ' + n.sentCount + ' جهاز</span></div>' +
+          '<div class="store-meta">' + n.body + '</div>' +
+          '<div class="store-meta">' + timeStr + '</div>';
+        historyListEl.appendChild(div);
+      });
+    }
+
+    async function refreshStoresAndCount() {
+      const currentId = getCurrentStoreId();
+      updateEmbedScript(currentId);
+
+      try {
+        const res = await fetch('/api/stores');
+        if (res.ok) {
+          const data = await res.json();
+          const list = data.stores || [];
+          storesListEl.innerHTML = '';
+
+          let totalSubs = 0;
+          let totalNotifs = 0;
+
+          list.forEach(function (s) {
+            totalSubs += Number(s.subscribersCount || 0);
+            totalNotifs += Number(s.notificationsCount || 0);
+
+            const div = document.createElement('div');
+            div.className = 'store-item' + (s.storeId === currentId ? ' active' : '');
+
+            const info = document.createElement('div');
+            info.style.flex = '1';
+            info.innerHTML =
+              '<div><strong>' + s.appName + '</strong> <span class="store-meta">(' + s.storeId + ')</span></div>' +
+              '<div class="store-meta">' + s.storeUrl + '</div>' +
+              '<div class="store-meta">مشتركون: <strong>' + (s.subscribersCount != null ? s.subscribersCount : 0) + '</strong></div>';
+
+            info.addEventListener('click', function () {
+              document.getElementById('storeId').value = s.storeId;
+              document.getElementById('appName').value = s.appName;
+              document.getElementById('storeUrl').value = s.storeUrl;
+              document.getElementById('iconUrl').value = s.iconUrl;
+              document.getElementById('btnText').value = s.btnText;
+              document.getElementById('promoText').value = s.promoText;
+              document.getElementById('barBgColor').value = s.barBgColor;
+              document.getElementById('btnBgColor').value = s.btnBgColor;
+              document.getElementById('plan').value = s.plan || 'pro';
+              subscribersCountEl.textContent = s.subscribersCount != null ? s.subscribersCount : 0;
+              refreshStoresAndCount();
+            });
+
+            div.appendChild(info);
+
+            if (s.storeId !== 'demo-store') {
+              const delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'del-btn';
+              delBtn.textContent = 'حذف';
+              delBtn.addEventListener('click', async function (ev) {
+                ev.stopPropagation();
+                await fetch('/api/stores/' + encodeURIComponent(s.storeId), { method: 'DELETE' });
+                if (getCurrentStoreId() === s.storeId) {
+                  document.getElementById('storeId').value = 'demo-store';
+                }
+                refreshStoresAndCount();
+              });
+              div.appendChild(delBtn);
+            }
+
+            storesListEl.appendChild(div);
+          });
+
+          totalStoresStat.textContent = list.length;
+          totalSubscribersStat.textContent = totalSubs;
+          totalNotificationsStat.textContent = totalNotifs;
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch('/api/stores/' + encodeURIComponent(currentId));
+        if (res.ok) {
+          const data = await res.json();
+          subscribersCountEl.textContent = data.subscribersCount != null ? data.subscribersCount : 0;
+          renderHistory(data.notifications || []);
+        }
+      } catch (_) {}
+    }
+
+    copyCodeBtn.addEventListener('click', async function () {
+      const text = embedCodeBox.textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        copyCodeBtn.textContent = 'تم النسخ';
+        setTimeout(function () { copyCodeBtn.textContent = 'نسخ الكود'; }, 1500);
+      } catch (_) {
+        const range = document.createRange();
+        range.selectNodeContents(embedCodeBox);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try { document.execCommand('copy'); } catch (_) {}
+        copyCodeBtn.textContent = 'تم التحديد/النسخ';
+        setTimeout(function () { copyCodeBtn.textContent = 'نسخ الكود'; }, 1500);
+      }
+    });
+
+    storeForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      storeStatus.textContent = 'جاري الحفظ وتوليد الكود...';
+
+      const payload = {
+        storeId: document.getElementById('storeId').value,
+        appName: document.getElementById('appName').value,
+        storeUrl: document.getElementById('storeUrl').value,
+        iconUrl: document.getElementById('iconUrl').value,
+        btnText: document.getElementById('btnText').value,
+        promoText: document.getElementById('promoText').value,
+        barBgColor: document.getElementById('barBgColor').value,
+        btnBgColor: document.getElementById('btnBgColor').value,
+        plan: document.getElementById('plan').value
+      };
+
+      const res = await fetch('/api/stores', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        document.getElementById('storeId').value = data.store.storeId;
+        embedCodeBox.textContent = data.embedScript;
+        storeStatus.style.color = '#166534';
+        storeStatus.textContent = 'تم حفظ إعدادات التطبيق وتوليد الكود بنجاح.';
+        refreshStoresAndCount();
+      } else {
+        storeStatus.style.color = '#b91c1c';
+        storeStatus.textContent = data.message || 'حدث خطأ أثناء الحفظ';
+      }
+    });
+
+    notifyForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      notifyStatus.textContent = 'جاري إرسال الإشعار...';
+
+      const payload = {
+        storeId: getCurrentStoreId(),
+        title: document.getElementById('notifyTitle').value,
+        body: document.getElementById('notifyBody').value,
+        image: document.getElementById('notifyImage').value,
+        url: document.getElementById('notifyUrl').value
+      };
+
+      const res = await fetch('/api/send-notification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        notifyStatus.style.color = '#166534';
+        notifyStatus.textContent = data.message;
+        refreshStoresAndCount();
+      } else {
+        notifyStatus.style.color = '#b91c1c';
+        notifyStatus.textContent = data.message || 'تعذر إرسال الإشعار';
+      }
+    });
+
+    updateEmbedScript(getCurrentStoreId());
+    refreshStoresAndCount();
+    setInterval(refreshStoresAndCount, 5000);
+  </script>
+</body>
+</html>
